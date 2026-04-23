@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>DSA Tutorial – LearnWithMe</title>
+<link rel="stylesheet" href="../../css/style.css"/>
+<link rel="stylesheet" href="../../css/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<header class="site-header" id="siteHeader">
+  <div class="header-top"><div class="container hdr-inner">
+    <a href="../../index.html" class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#2f8d46"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="#fff" letter-spacing="-1">LM</text></svg>
+      <span class="logo-text">LearnWith<span class="logo-accent">Me</span></span>
+    </a>
+    <div class="search-wrap" id="searchWrap" style="max-width:380px">
+      <input type="text" id="searchInput" placeholder="Search DSA topics..."/>
+      <button class="search-submit"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      <div class="search-dropdown" id="searchDropdown"></div>
+    </div>
+    <div class="hdr-right" style="margin-left:auto">
+      <button class="ctrl-btn voice-btn" id="voiceBtn">🔊 Voice</button>
+      <a href="../../index.html" class="btn-fill">Home</a>
+    </div>
+  </div></div>
+  <nav class="main-nav"><div class="container"><ul class="nav-ul">
+    <li class="ni"><a href="../../index.html">Home</a></li>
+    <li class="ni stories-nav"><a href="../stories/index.html">📖 Stories</a></li>
+  </ul></div></nav>
+</header>
+
+<div class="container">
+<div class="tut-wrap">
+  <!-- SIDEBAR -->
+  <aside class="tut-sidebar">
+    <h3>DSA Topics</h3>
+    <div class="sidebar-links">
+      <a href="#intro" class="active">Introduction</a>
+      <a href="#complexity">Complexity Analysis</a>
+      <a href="#arrays">Arrays</a>
+      <a href="#linked">Linked Lists</a>
+      <a href="#stacks">Stacks &amp; Queues</a>
+      <a href="#trees">Trees</a>
+      <a href="#graphs">Graphs</a>
+      <a href="#sorting">Sorting Algorithms</a>
+      <a href="#searching">Searching Algorithms</a>
+      <a href="#dp">Dynamic Programming</a>
+      <a href="#greedy">Greedy Algorithms</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="tut-main" data-speak="DSA Tutorial. Data Structures and Algorithms is the foundation of computer science. Arrays, Linked Lists, Trees, Graphs and Heaps are the main data structures. Binary Search, Merge Sort and Dynamic Programming are key algorithms.">
+    <h1 id="intro">DSA Tutorial</h1>
+    <div class="tut-date">Last Updated: Apr 9, 2026 · Extracted from GeeksforGeeks · Adapted for LearnWithMe</div>
+
+    <div class="tut-toc">
+      <h4>📋 Table of Contents</h4>
+      <ol>
+        <li><a href="#intro">Introduction to DSA</a></li>
+        <li><a href="#complexity">Complexity Analysis (Big O)</a></li>
+        <li><a href="#arrays">Arrays</a></li>
+        <li><a href="#linked">Linked Lists</a></li>
+        <li><a href="#trees">Trees &amp; Binary Trees</a></li>
+        <li><a href="#sorting">Sorting Algorithms</a></li>
+        <li><a href="#dp">Dynamic Programming</a></li>
+      </ol>
+    </div>
+
+    <p><strong>DSA</strong> stands for <strong>Data Structures and Algorithms</strong>. Data structures manage how data is stored and accessed. Algorithms focus on processing this data efficiently. Together they form the foundation of every major software system.</p>
+
+    <div class="tip-box">💡 <strong>Why Learn DSA?</strong> Top companies like Google, Microsoft, Amazon, Apple and Meta heavily focus on DSA in technical interviews. Mastering DSA boosts your problem-solving abilities and makes you a stronger programmer.</div>
+
+    <h2 id="complexity">Complexity Analysis</h2>
+    <p>Before writing algorithms, we must understand how to measure their efficiency. <strong>Big O notation</strong> describes the worst-case performance of an algorithm in terms of input size (n).</p>
+
+    <table class="complexity-table">
+      <tr><th>Complexity</th><th>Name</th><th>Example</th></tr>
+      <tr><td>O(1)</td><td>Constant</td><td>Array index access</td></tr>
+      <tr><td>O(log n)</td><td>Logarithmic</td><td>Binary Search</td></tr>
+      <tr><td>O(n)</td><td>Linear</td><td>Linear Search</td></tr>
+      <tr><td>O(n log n)</td><td>Linearithmic</td><td>Merge Sort</td></tr>
+      <tr><td>O(n²)</td><td>Quadratic</td><td>Bubble Sort</td></tr>
+      <tr><td>O(2ⁿ)</td><td>Exponential</td><td>Fibonacci (naive)</td></tr>
+    </table>
+
+    <h2 id="arrays">Arrays</h2>
+    <p>An <strong>array</strong> is a collection of elements stored at contiguous memory locations. It is the most basic data structure, allowing O(1) access by index.</p>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <pre># Create an array (list in Python)
+arr = [10, 20, 30, 40, 50]
+
+# Access element O(1)
+print(arr[2])       # Output: 30
+
+# Insert at end O(1)
+arr.append(60)
+
+# Insert at position O(n)
+arr.insert(2, 25)
+
+# Delete O(n)
+arr.remove(25)
+
+# Traverse O(n)
+for element in arr:
+    print(element)</pre>
+    </div>
+
+    <h2 id="linked">Linked Lists</h2>
+    <p>A <strong>linked list</strong> is a linear data structure where each element (node) contains data and a pointer to the next node. Unlike arrays, nodes are not stored in contiguous memory.</p>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <pre>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def append(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            return
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new_node
+
+    def display(self):
+        current = self.head
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+        print("None")</pre>
+    </div>
+
+    <h2 id="trees">Trees &amp; Binary Search Trees</h2>
+    <p>A <strong>tree</strong> is a hierarchical data structure consisting of nodes connected by edges. A <strong>Binary Search Tree (BST)</strong> is a tree where for each node, all values in the left subtree are smaller and all values in the right subtree are larger.</p>
+
+    <div class="code-block">
+      <span class="code-label">Python</span>
+      <pre>class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+def insert(root, val):
+    if not root:
+        return TreeNode(val)
+    if val < root.val:
+        root.left = insert(root.left, val)
+    else:
+        root.right = insert(root.right, val)
+    return root
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val, end=" ")
+        inorder(root.right)</pre>
+    </div>
+
+    <h2 id="sorting">Sorting Algorithms</h2>
+    <p>Sorting is the process of arranging elements in a particular order (ascending or descending). Different sorting algorithms have different time and space complexities.</p>
+
+    <div class="code-block">
+      <span class="code-label">Python – Merge Sort O(n log n)</span>
+      <pre>def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result</pre>
+    </div>
+
+    <h2 id="dp">Dynamic Programming</h2>
+    <p><strong>Dynamic Programming (DP)</strong> is an optimization technique that solves complex problems by breaking them into overlapping subproblems and storing results to avoid redundant computation.</p>
+
+    <div class="code-block">
+      <span class="code-label">Python – Fibonacci with DP (Memoization)</span>
+      <pre># Without DP: O(2^n)
+def fib_naive(n):
+    if n <= 1: return n
+    return fib_naive(n-1) + fib_naive(n-2)
+
+# With DP memoization: O(n)
+def fib_dp(n, memo={}):
+    if n in memo: return memo[n]
+    if n <= 1: return n
+    memo[n] = fib_dp(n-1, memo) + fib_dp(n-2, memo)
+    return memo[n]
+
+# With DP tabulation: O(n)
+def fib_tab(n):
+    if n <= 1: return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]</pre>
+    </div>
+
+    <div class="tip-box">🚀 <strong>Practice Tip:</strong> Solve at least 3 DSA problems daily on LeetCode or HackerRank. Focus on understanding patterns — once you master the 14 core patterns, most interview questions become recognizable.</div>
+  </main>
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="container"><div class="ft-bottom" style="padding:24px 0"><p>© 2026 LearnWithMe. All rights reserved.</p></div></div>
+</footer>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/voice.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>

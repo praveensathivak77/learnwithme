@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>LearnWithMe | Your All-in-One Learning Portal</title>
+<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="css/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ████ HEADER ████ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-top">
+    <div class="container hdr-inner">
+
+      <!-- LOGO -->
+      <a href="index.html" class="logo-wrap">
+        <svg class="logo-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="10" fill="#2f8d46"/>
+          <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle"
+                font-family="'JetBrains Mono',monospace" font-weight="600"
+                font-size="15" fill="#fff" letter-spacing="-1">LM</text>
+          <ellipse cx="36" cy="36" rx="8" ry="5" fill="rgba(255,255,255,.18)" transform="rotate(-30 36 36)"/>
+        </svg>
+        <span class="logo-text">LearnWith<span class="logo-accent">Me</span></span>
+      </a>
+
+      <!-- SEARCH -->
+      <div class="search-wrap" id="searchWrap">
+        <input type="text" id="searchInput" placeholder="Search tutorials, articles, topics..." autocomplete="off"/>
+        <button class="search-submit" id="searchBtn" aria-label="Search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+
+      <!-- RIGHT CONTROLS -->
+      <div class="hdr-right">
+        <!-- Language -->
+        <div class="ctrl-dropdown" id="langDrop">
+          <button class="ctrl-btn lang-toggle" id="langToggle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="langLabel">English</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="ctrl-menu" id="langMenu">
+            <div class="ctrl-opt active" data-lang="en" data-label="English">🇬🇧 English</div>
+            <div class="ctrl-opt" data-lang="kn" data-label="ಕನ್ನಡ">🇮🇳 ಕನ್ನಡ</div>
+            <div class="ctrl-opt" data-lang="te" data-label="తెలుగు">🇮🇳 తెలుగు</div>
+          </div>
+        </div>
+
+        <!-- Voice -->
+        <button class="ctrl-btn voice-btn" id="voiceBtn" title="Read page aloud">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="btn-lbl" data-i18n="voice">Voice</span>
+        </button>
+
+        <!-- Stories -->
+        <button class="story-pill" id="storyBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="stories">Stories</span>
+        </button>
+
+        <a href="pages/login.html" class="btn-outline" data-i18n="signin">Sign In</a>
+        <a href="pages/register.html" class="btn-fill" data-i18n="register">Register</a>
+
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="main-nav" id="mainNav">
+    <div class="container">
+      <ul class="nav-ul">
+        <li class="ni has-mega">
+          <a href="#">Tutorials <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <div class="mega">
+            <div class="mega-col"><h5>Programming</h5>
+              <a href="pages/tutorials/python.html">Python</a>
+              <a href="pages/tutorials/java.html">Java</a>
+              <a href="#">C++</a><a href="#">JavaScript</a><a href="#">C</a><a href="#">Go</a>
+            </div>
+            <div class="mega-col"><h5>Web Dev</h5>
+              <a href="#">HTML &amp; CSS</a><a href="#">React</a><a href="#">Node.js</a><a href="#">Angular</a><a href="#">Vue.js</a>
+            </div>
+            <div class="mega-col"><h5>CS Core</h5>
+              <a href="pages/tutorials/dsa.html">DSA</a><a href="#">OS</a><a href="#">DBMS</a><a href="#">Computer Networks</a>
+            </div>
+            <div class="mega-col"><h5>AI/ML</h5>
+              <a href="#">Machine Learning</a><a href="#">Deep Learning</a><a href="#">Data Science</a><a href="#">NLP</a>
+            </div>
+          </div>
+        </li>
+        <li class="ni has-mega">
+          <a href="pages/tutorials/dsa.html">DSA <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+          <div class="mega">
+            <div class="mega-col"><h5>Data Structures</h5>
+              <a href="#">Arrays</a><a href="#">Linked Lists</a><a href="#">Trees</a><a href="#">Graphs</a><a href="#">Heaps</a>
+            </div>
+            <div class="mega-col"><h5>Algorithms</h5>
+              <a href="#">Sorting</a><a href="#">Searching</a><a href="#">Dynamic Programming</a><a href="#">Greedy</a>
+            </div>
+          </div>
+        </li>
+        <li class="ni"><a href="#">Practice</a></li>
+        <li class="ni"><a href="#">Courses</a></li>
+        <li class="ni"><a href="#">Interview Prep</a></li>
+        <li class="ni stories-nav"><a href="pages/stories/index.html">📖 Stories</a></li>
+        <li class="ni"><a href="#">Jobs</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- ████ HERO ████ -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-h1" id="heroH1" data-i18n="heroTitle">Hello, What Do You Want To Learn?</h1>
+      <p class="hero-p" data-i18n="heroSub">Explore thousands of tutorials, courses, articles and historical stories</p>
+      <div class="hero-chips">
+        <a class="chip" href="pages/tutorials/dsa.html">DSA</a>
+        <a class="chip" href="#">System Design</a>
+        <a class="chip" href="#">Machine Learning</a>
+        <a class="chip" href="#">Web Development</a>
+        <a class="chip" href="pages/stories/index.html">📖 Stories</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stats">
+        <div class="hstat"><span class="hnum">50K+</span><span class="hlbl">Articles</span></div>
+        <div class="hstat"><span class="hnum">20M+</span><span class="hlbl">Learners</span></div>
+        <div class="hstat"><span class="hnum">500+</span><span class="hlbl">Courses</span></div>
+        <div class="hstat"><span class="hnum">15+</span><span class="hlbl">Languages</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ EXPLORE TOPICS ████ -->
+<section class="section bg-alt">
+  <div class="container">
+    <h2 class="sec-title" data-i18n="exploreTitle">Explore Topics</h2>
+    <div class="topics-grid">
+
+      <a href="pages/tutorials/dsa.html" class="topic-card" style="--hue:#2f8d46">
+        <div class="tc-icon" style="background:#e8f5ec">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2f8d46" stroke-width="1.8"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+        </div>
+        <h3 data-i18n="dsa">Data Structures &amp; Algorithms</h3>
+        <p>Arrays, Trees, Graphs, DP &amp; more</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="pages/tutorials/python.html" class="topic-card" style="--hue:#e65100">
+        <div class="tc-icon" style="background:#fff8e1">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e65100" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3 data-i18n="python">Python</h3>
+        <p>Beginner to Advanced · Libraries · ML</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="pages/tutorials/java.html" class="topic-card" style="--hue:#fb8c00">
+        <div class="tc-icon" style="background:#fff3e0">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fb8c00" stroke-width="1.8"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/></svg>
+        </div>
+        <h3 data-i18n="java">Java</h3>
+        <p>OOP · Spring · Collections · Streams</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="#" class="topic-card" style="--hue:#4285f4">
+        <div class="tc-icon" style="background:#e8f0fe">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 data-i18n="webdev">Web Development</h3>
+        <p>HTML · CSS · React · Node.js</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="#" class="topic-card" style="--hue:#8e24aa">
+        <div class="tc-icon" style="background:#f3e5f5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8e24aa" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3 data-i18n="ml">Machine Learning &amp; AI</h3>
+        <p>Supervised · Unsupervised · Deep Learning</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="#" class="topic-card" style="--hue:#1976d2">
+        <div class="tc-icon" style="background:#e3f2fd">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3 data-i18n="databases">Databases</h3>
+        <p>SQL · MongoDB · Redis · PostgreSQL</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="#" class="topic-card" style="--hue:#00838f">
+        <div class="tc-icon" style="background:#e0f7fa">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00838f" stroke-width="1.8"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        </div>
+        <h3 data-i18n="devops">DevOps</h3>
+        <p>Docker · Kubernetes · CI/CD · AWS</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+      <a href="pages/stories/index.html" class="topic-card stories-topic" style="--hue:#ff6b35">
+        <div class="tc-icon" style="background:#fff3ee">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h3 data-i18n="stories">Historical Stories</h3>
+        <p>Mahabharata · Ramayana · Shivaji &amp; more</p>
+        <span class="tc-arr">→</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████ TRENDING ARTICLES (real GFG data) ████ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-hdr">
+      <h2 class="sec-title" data-i18n="trendingTitle">Trending Articles</h2>
+      <a href="#" class="view-all" data-i18n="viewAll">View All →</a>
+    </div>
+    <div class="articles-grid" id="articlesGrid">
+
+      <article class="art-card" data-speak="Data Structures and Algorithms is the foundation of computer science. Arrays store elements at contiguous memory. Linked lists use pointers. Trees are hierarchical structures used in databases and file systems.">
+        <div class="art-img-wrap">
+          <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230706095248/intro-to-dsa.png"
+               onerror="this.src='https://via.placeholder.com/400x200/e8f5ec/2f8d46?text=DSA'"
+               alt="DSA" loading="lazy"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag tag-dsa">DSA</span>
+          <h3 class="art-title">DSA Tutorial – Learn Data Structures &amp; Algorithms</h3>
+          <p class="art-excerpt">DSA stands for Data Structures and Algorithms. It forms the foundation for almost every software — GPS, Search Engines, AI ChatBots, Gaming Apps and Databases all rely on DSA.</p>
+          <div class="art-meta">
+            <span>📅 Apr 9, 2026</span><span>⏱ 15 min</span>
+            <button class="rd-btn" title="Read aloud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="art-card" data-speak="Python is one of the most popular programming languages. It is simple to use, packed with features and supported by a wide range of libraries. Python is used in Data Science, AI, Web Development and Automation.">
+        <div class="art-img-wrap">
+          <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230305172148/Python-Tutorial.jpg"
+               onerror="this.src='https://via.placeholder.com/400x200/fff8e1/e65100?text=Python'"
+               alt="Python" loading="lazy"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag tag-py">Python</span>
+          <h3 class="art-title">Python Tutorial – Learn Python Programming Language</h3>
+          <p class="art-excerpt">Python is one of the most popular programming languages. It's simple to use, packed with features and backed by strong library support — ideal for AI, ML, and web development.</p>
+          <div class="art-meta">
+            <span>📅 Jan 27, 2026</span><span>⏱ 12 min</span>
+            <button class="rd-btn" title="Read aloud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="art-card" data-speak="Java is a class-based, object-oriented programming language. Java was designed to have as few implementation dependencies as possible. Write once, run anywhere is Java's famous principle.">
+        <div class="art-img-wrap">
+          <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230706113826/intro-to-java.png"
+               onerror="this.src='https://via.placeholder.com/400x200/fff3e0/fb8c00?text=Java'"
+               alt="Java" loading="lazy"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag tag-java">Java</span>
+          <h3 class="art-title">Java Tutorial – Learn Java Programming (Beginner to Advanced)</h3>
+          <p class="art-excerpt">Java is a high-level, class-based, object-oriented programming language. It follows the principle of "Write Once, Run Anywhere" making it platform-independent.</p>
+          <div class="art-meta">
+            <span>📅 Mar 15, 2026</span><span>⏱ 10 min</span>
+            <button class="rd-btn" title="Read aloud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="art-card" data-speak="Binary Search is a searching algorithm for finding an element's position in a sorted array. In this approach the element is searched in the sorted half of the array. It has a time complexity of O log n.">
+        <div class="art-img-wrap">
+          <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20220309144502/Binary-Search.png"
+               onerror="this.src='https://via.placeholder.com/400x200/e8f0fe/4285f4?text=Binary+Search'"
+               alt="Binary Search" loading="lazy"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag tag-dsa">DSA</span>
+          <h3 class="art-title">Binary Search – Algorithm, Time Complexity &amp; Variations</h3>
+          <p class="art-excerpt">Binary Search is an efficient algorithm for finding an element in a sorted array. It works by repeatedly dividing the search interval in half. Time complexity: O(log n).</p>
+          <div class="art-meta">
+            <span>📅 Apr 2, 2026</span><span>⏱ 9 min</span>
+            <button class="rd-btn" title="Read aloud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="art-card" data-speak="React is a free and open-source front-end JavaScript library for building user interfaces. React was created by Jordan Walke at Meta in 2013. It uses a virtual DOM for efficient rendering.">
+        <div class="art-img-wrap">
+          <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230310114600/React-Tutorial.jpg"
+               onerror="this.src='https://via.placeholder.com/400x200/e8f0fe/4285f4?text=React'"
+               alt="React" loading="lazy"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag tag-web">Web Dev</span>
+          <h3 class="art-title">React Tutorial – Learn React JS Step by Step</h3>
+          <p class="art-excerpt">React is a free and open-source front-end JavaScript library for building user interfaces. It is maintained by Meta and a community of developers worldwide.</p>
+          <div class="art-meta">
+            <span>📅 Apr 10, 2026</span><span>⏱ 14 min</span>
+            <button class="rd-btn" title="Read aloud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="art-card" data-speak="Machine Learning is a subset of Artificial Intelligence. It enables computers to learn from data without being explicitly programmed. Supervised, Unsupervised and Reinforcement learning are the three main types.">
+        <div class="art-img-wrap">
+          <img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/20230310115214/Machine-Learning.jpg"
+               onerror="this.src='https://via.placeholder.com/400x200/f3e5f5/8e24aa?text=ML'"
+               alt="Machine Learning" loading="lazy"/>
+        </div>
+        <div class="art-body">
+          <span class="art-tag tag-ml">ML/AI</span>
+          <h3 class="art-title">Machine Learning Tutorial – From Zero to Hero</h3>
+          <p class="art-excerpt">Machine Learning is a subset of AI that enables systems to learn and improve from experience without being explicitly programmed. It focuses on developing programs that can access data and use it to learn.</p>
+          <div class="art-meta">
+            <span>📅 Mar 28, 2026</span><span>⏱ 18 min</span>
+            <button class="rd-btn" title="Read aloud"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ████ FEATURED COURSES ████ -->
+<section class="section bg-alt">
+  <div class="container">
+    <div class="sec-hdr">
+      <h2 class="sec-title" data-i18n="coursesTitle">Featured Courses</h2>
+      <a href="#" class="view-all">View All →</a>
+    </div>
+    <div class="courses-grid">
+      <div class="crs-card">
+        <div class="crs-thumb" style="background:linear-gradient(135deg,#2f8d46,#1a6b30)">
+          <span class="crs-badge">Bestseller</span>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+        </div>
+        <div class="crs-body">
+          <div class="crs-rating">⭐ 4.9 <span>415k+ learners</span></div>
+          <h3>DSA Self-Paced</h3>
+          <p>Beginner to Advanced · 6 months</p>
+          <div class="crs-ft"><span class="crs-price">₹999</span><a href="#" class="btn-enroll" data-i18n="enroll">Enroll Now</a></div>
+        </div>
+      </div>
+      <div class="crs-card">
+        <div class="crs-thumb" style="background:linear-gradient(135deg,#4285f4,#1557b0)">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="crs-body">
+          <div class="crs-rating">⭐ 4.7 <span>280k+ learners</span></div>
+          <h3>Full Stack Web Development</h3>
+          <p>Beginner to Advanced · 8 months</p>
+          <div class="crs-ft"><span class="crs-price">₹1,299</span><a href="#" class="btn-enroll" data-i18n="enroll">Enroll Now</a></div>
+        </div>
+      </div>
+      <div class="crs-card">
+        <div class="crs-thumb" style="background:linear-gradient(135deg,#d93025,#8e24aa)">
+          <span class="crs-badge">New</span>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83"/></svg>
+        </div>
+        <div class="crs-body">
+          <div class="crs-rating">⭐ 4.8 <span>190k+ learners</span></div>
+          <h3>Machine Learning &amp; AI – Live</h3>
+          <p>Intermediate · 5 months</p>
+          <div class="crs-ft"><span class="crs-price">₹1,499</span><a href="#" class="btn-enroll" data-i18n="enroll">Enroll Now</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ████ STORIES PREVIEW ████ -->
+<section class="section stories-preview-sec">
+  <div class="container">
+    <div class="sec-hdr">
+      <h2 class="sec-title">📖 Historical Stories</h2>
+      <a href="pages/stories/index.html" class="view-all">View All Stories →</a>
+    </div>
+    <p class="stories-sub">Discover the epic tales of ancient India — Mahabharata, Ramayana, Chhatrapati Shivaji and more, told page by page with vivid imagery and narration.</p>
+    <div class="story-previews">
+      <a href="pages/stories/mahabharata.html" class="sp-card">
+        <div class="sp-img" style="background:linear-gradient(160deg,#4a1942,#c0392b)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mahabharata_by_Balasaheb_Pant_Pratinidhi.jpg/400px-Mahabharata_by_Balasaheb_Pant_Pratinidhi.jpg"
+               onerror="this.style.display='none'" alt="Mahabharata" loading="lazy"/>
+          <div class="sp-overlay">
+            <span class="sp-pages">15 Pages</span>
+          </div>
+        </div>
+        <div class="sp-info">
+          <h3>Mahabharata</h3>
+          <p>The great war of Kurukshetra between Pandavas and Kauravas</p>
+        </div>
+      </a>
+      <a href="pages/stories/ramayana.html" class="sp-card">
+        <div class="sp-img" style="background:linear-gradient(160deg,#1a3a6b,#e67e22)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Ram_Lakshmana_Sita_and_Hanuman.jpg/400px-Ram_Lakshmana_Sita_and_Hanuman.jpg"
+               onerror="this.style.display='none'" alt="Ramayana" loading="lazy"/>
+          <div class="sp-overlay">
+            <span class="sp-pages">12 Pages</span>
+          </div>
+        </div>
+        <div class="sp-info">
+          <h3>Ramayana</h3>
+          <p>The divine journey of Lord Rama, Sita and Hanuman</p>
+        </div>
+      </a>
+      <a href="pages/stories/shivaji.html" class="sp-card">
+        <div class="sp-img" style="background:linear-gradient(160deg,#1a4a1a,#f39c12)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Shivaji_BL_Add_Or_4014_f11v.jpg/400px-Shivaji_BL_Add_Or_4014_f11v.jpg"
+               onerror="this.style.display='none'" alt="Shivaji" loading="lazy"/>
+          <div class="sp-overlay">
+            <span class="sp-pages">10 Pages</span>
+          </div>
+        </div>
+        <div class="sp-info">
+          <h3>Chhatrapati Shivaji Maharaj</h3>
+          <p>The warrior king who founded the Maratha Empire</p>
+        </div>
+      </a>
+      <a href="pages/stories/krishna.html" class="sp-card">
+        <div class="sp-img" style="background:linear-gradient(160deg,#0d3060,#2980b9)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Krishna_and_Arjuna_at_Kurukshetra%2C_19th_century%2C_India.jpg/400px-Krishna_and_Arjuna_at_Kurukshetra%2C_19th_century%2C_India.jpg"
+               onerror="this.style.display='none'" alt="Krishna" loading="lazy"/>
+          <div class="sp-overlay">
+            <span class="sp-pages">8 Pages</span>
+          </div>
+        </div>
+        <div class="sp-info">
+          <h3>Life of Lord Krishna</h3>
+          <p>From Mathura to Dwarka — the divine leelas of Krishna</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ████ STORY MODAL ████ -->
+<div class="story-overlay" id="storyOverlay">
+  <div class="story-modal" id="storyModal">
+    <button class="s-close" id="sClose">✕</button>
+    <div class="s-prog-bar"><div class="s-prog" id="sProg"></div></div>
+    <div class="s-content" id="sContent">
+      <div class="s-cat" id="sCat"></div>
+      <h2 class="s-h" id="sH"></h2>
+      <p class="s-p" id="sP"></p>
+      <button class="s-voice" id="sVoice">🔊 Listen</button>
+    </div>
+    <button class="s-prev" id="sPrev">&#8249;</button>
+    <button class="s-next" id="sNext">&#8250;</button>
+    <div class="s-dots" id="sDots"></div>
+  </div>
+</div>
+
+<!-- ████ FOOTER ████ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo-wrap" style="margin-bottom:14px;display:flex;">
+          <svg class="logo-svg" style="width:36px;height:36px" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#2f8d46"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="#fff" letter-spacing="-1">LM</text></svg>
+          <span class="logo-text" style="font-size:18px">LearnWith<span class="logo-accent">Me</span></span>
+        </a>
+        <p class="ft-tag" data-i18n="footerTag">Your All-in-One Learning Portal for Developers</p>
+        <div class="ft-social">
+          <a href="#" class="soc">Twitter</a><a href="#" class="soc">LinkedIn</a>
+          <a href="#" class="soc">YouTube</a><a href="#" class="soc">GitHub</a>
+        </div>
+        <div class="ft-lang-sel">
+          <select id="ftLangSel">
+            <option value="en">🌐 English</option>
+            <option value="kn">🇮🇳 ಕನ್ನಡ</option>
+            <option value="te">🇮🇳 తెలుగు</option>
+          </select>
+        </div>
+      </div>
+      <div class="ft-col"><h4>Company</h4>
+        <a href="#">About Us</a><a href="#">Careers</a><a href="#">Privacy Policy</a>
+        <a href="#">Contact Us</a><a href="#">Advertise</a>
+      </div>
+      <div class="ft-col"><h4>Tutorials</h4>
+        <a href="pages/tutorials/python.html">Python</a>
+        <a href="pages/tutorials/java.html">Java</a>
+        <a href="#">C++</a>
+        <a href="pages/tutorials/dsa.html">DSA</a>
+        <a href="#">Web Technology</a><a href="#">DevOps</a>
+      </div>
+      <div class="ft-col"><h4>Stories</h4>
+        <a href="pages/stories/mahabharata.html">Mahabharata</a>
+        <a href="pages/stories/ramayana.html">Ramayana</a>
+        <a href="pages/stories/shivaji.html">Shivaji Maharaj</a>
+        <a href="pages/stories/krishna.html">Lord Krishna</a>
+        <a href="pages/stories/index.html">All Stories →</a>
+      </div>
+      <div class="ft-col"><h4>Courses</h4>
+        <a href="#">DSA &amp; Placements</a><a href="#">ML &amp; Data Science</a>
+        <a href="#">Web Development</a><a href="#">DevOps &amp; Cloud</a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <p>© 2026 LearnWithMe. All rights reserved. Branding: LM</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/quickstories.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

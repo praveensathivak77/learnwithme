@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stories – LearnWithMe</title>
+<link rel="stylesheet" href="../../css/style.css"/>
+<link rel="stylesheet" href="../../css/animations.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"/>
+<style>
+.stories-hero{background:linear-gradient(135deg,#1a2040 0%,#2f8d46 100%);padding:60px 0 50px;text-align:center;color:#fff}
+.stories-hero h1{font-size:40px;font-weight:700;margin-bottom:10px}
+.stories-hero p{font-size:17px;color:rgba(255,255,255,.8);max-width:600px;margin:0 auto}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter-btn{padding:7px 18px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;font-family:var(--font);color:var(--txt-muted)}
+.filter-btn.active,.filter-btn:hover{border-color:var(--green);background:var(--green);color:#fff}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-top"><div class="container hdr-inner">
+    <a href="../../index.html" class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#2f8d46"/><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-weight="700" font-size="15" fill="#fff" letter-spacing="-1">LM</text></svg>
+      <span class="logo-text">LearnWith<span class="logo-accent">Me</span></span>
+    </a>
+    <div class="hdr-right" style="margin-left:auto">
+      <button class="ctrl-btn voice-btn" id="voiceBtn">🔊 Voice</button>
+      <a href="../../index.html" class="btn-fill">← Home</a>
+    </div>
+  </div></div>
+  <nav class="main-nav"><div class="container"><ul class="nav-ul">
+    <li class="ni"><a href="../../index.html">Home</a></li>
+    <li class="ni stories-nav"><a href="index.html">📖 Stories</a></li>
+  </ul></div></nav>
+</header>
+
+<div class="stories-hero">
+  <div class="container">
+    <h1>📖 Historical Stories</h1>
+    <p>Immerse yourself in the epic tales of ancient India — page by page, with images and narration</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="filters">
+      <button class="filter-btn active">All Stories</button>
+      <button class="filter-btn">Epic / Mythology</button>
+      <button class="filter-btn">History / Warriors</button>
+      <button class="filter-btn">Devotional</button>
+    </div>
+    <div class="stories-index-grid">
+
+      <a href="mahabharata.html" class="si-card">
+        <div class="si-img" style="background:linear-gradient(160deg,#4a1942,#c0392b)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Mahabharata_by_Balasaheb_Pant_Pratinidhi.jpg/600px-Mahabharata_by_Balasaheb_Pant_Pratinidhi.jpg" onerror="this.style.display='none'" alt="Mahabharata" loading="lazy"/>
+          <div class="si-overlay"><span class="si-tag">Epic · Mythology</span></div>
+        </div>
+        <div class="si-body">
+          <h3>Mahabharata</h3>
+          <p>The greatest war epic of ancient India — Pandavas vs Kauravas on the battlefield of Kurukshetra. 100,000 verses of dharma, courage and sacrifice.</p>
+          <div class="si-meta"><span>📄 15 Pages</span><span>⏱ 45 min read</span><span>🔊 Voice</span></div>
+        </div>
+      </a>
+
+      <a href="ramayana.html" class="si-card">
+        <div class="si-img" style="background:linear-gradient(160deg,#1a3a6b,#e67e22)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Ram_Lakshmana_Sita_and_Hanuman.jpg/600px-Ram_Lakshmana_Sita_and_Hanuman.jpg" onerror="this.style.display='none'" alt="Ramayana" loading="lazy"/>
+          <div class="si-overlay"><span class="si-tag">Epic · Devotional</span></div>
+        </div>
+        <div class="si-body">
+          <h3>Ramayana</h3>
+          <p>The divine journey of Lord Rama — from Ayodhya to Lanka, the rescue of Sita and the victory of dharma over adharma with the help of Hanuman.</p>
+          <div class="si-meta"><span>📄 12 Pages</span><span>⏱ 35 min read</span><span>🔊 Voice</span></div>
+        </div>
+      </a>
+
+      <a href="shivaji.html" class="si-card">
+        <div class="si-img" style="background:linear-gradient(160deg,#1a4a1a,#f39c12)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Shivaji_BL_Add_Or_4014_f11v.jpg/600px-Shivaji_BL_Add_Or_4014_f11v.jpg" onerror="this.style.display='none'" alt="Shivaji" loading="lazy"/>
+          <div class="si-overlay"><span class="si-tag">History · Warrior</span></div>
+        </div>
+        <div class="si-body">
+          <h3>Chhatrapati Shivaji Maharaj</h3>
+          <p>The legendary Maratha king who established Swarajya against the Mughal empire — a story of courage, strategy and love for the motherland.</p>
+          <div class="si-meta"><span>📄 10 Pages</span><span>⏱ 30 min read</span><span>🔊 Voice</span></div>
+        </div>
+      </a>
+
+      <a href="krishna.html" class="si-card">
+        <div class="si-img" style="background:linear-gradient(160deg,#0d3060,#2980b9)">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Krishna_and_Arjuna_at_Kurukshetra%2C_19th_century%2C_India.jpg/600px-Krishna_and_Arjuna_at_Kurukshetra%2C_19th_century%2C_India.jpg" onerror="this.style.display='none'" alt="Krishna" loading="lazy"/>
+          <div class="si-overlay"><span class="si-tag">Devotional · Mythology</span></div>
+        </div>
+        <div class="si-body">
+          <h3>Life of Lord Krishna</h3>
+          <p>From Mathura to Vrindavan to Dwarka — the divine life, leelas and eternal teachings of Lord Krishna, the 8th avatar of Lord Vishnu.</p>
+          <div class="si-meta"><span>📄 8 Pages</span><span>⏱ 25 min read</span><span>🔊 Voice</span></div>
+        </div>
+      </a>
+
+      <a href="#" class="si-card" style="opacity:.7;pointer-events:none">
+        <div class="si-img" style="background:linear-gradient(160deg,#3a1a00,#d35400)">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px">🐘</div>
+          <div class="si-overlay"><span class="si-tag">History · Coming Soon</span></div>
+        </div>
+        <div class="si-body">
+          <h3>Chandragupta Maurya</h3>
+          <p>The founder of the Maurya Empire who unified most of the Indian subcontinent with the help of Chanakya (Kautilya).</p>
+          <div class="si-meta"><span>📄 Coming Soon</span></div>
+        </div>
+      </a>
+
+      <a href="#" class="si-card" style="opacity:.7;pointer-events:none">
+        <div class="si-img" style="background:linear-gradient(160deg,#1a1a3a,#7f4aa0)">
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px">🌸</div>
+          <div class="si-overlay"><span class="si-tag">Devotional · Coming Soon</span></div>
+        </div>
+        <div class="si-body">
+          <h3>Mirabai</h3>
+          <p>The 16th-century Rajput princess and mystic poet who devoted her entire life to Lord Krishna in one of history's most beautiful devotional stories.</p>
+          <div class="si-meta"><span>📄 Coming Soon</span></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container"><div class="ft-bottom" style="padding:24px 0"><p>© 2026 LearnWithMe. All rights reserved.</p></div></div>
+</footer>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/voice.js"></script>
+<script src="../../js/main.js"></script>
+</body>
+</html>
